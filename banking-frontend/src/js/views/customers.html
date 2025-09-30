@@ -1,0 +1,61 @@
+<div class="oj-hybrid-padding">
+  <oj-dialog id="editDialog" dialog-title="Edit Customer">
+    <div slot="body">
+      <oj-form-layout>
+        <oj-input-text label-hint="Name" value="{{customerToEdit().name}}"></oj-input-text>
+        <oj-input-text label-hint="Email Address" value="{{customerToEdit().emailAddress}}"></oj-input-text>
+        <oj-input-text label-hint="Mobile Number" value="{{customerToEdit().mobileNumber}}"></oj-input-text>
+        <oj-input-text label-hint="Address" value="{{customerToEdit().address}}"></oj-input-text>
+      </oj-form-layout>
+    </div>
+    <div slot="footer">
+      <oj-button on-oj-action="[[updateCustomer]]">Save Changes</oj-button>
+      <oj-button on-oj-action="[[function() { document.getElementById('editDialog').close(); }]]">Cancel</oj-button>
+    </div>
+  </oj-dialog>
+
+  <oj-dialog id="deleteCustomerDialog" dialog-title="Delete Customer">
+    <div slot="body">
+      Are you sure you want to delete customer:
+      <oj-bind-text value="[[customerToDelete().name]]"></oj-bind-text>?
+    </div>
+    <div slot="footer">
+      <oj-button on-oj-action="[[deleteCustomer]]">Yes, Delete</oj-button>
+      <oj-button on-oj-action="[[function() { document.getElementById('deleteCustomerDialog').close(); }]]">Cancel</oj-button>
+    </div>
+  </oj-dialog>
+
+  <h3>Add New Customer</h3>
+  <div class="oj-form-layout">
+    <div class="oj-form-layout-row">
+      <oj-input-text id="nameInput" label-hint="Name" value="{{name}}"></oj-input-text>
+      <oj-input-text id="emailInput" label-hint="Email Address" value="{{emailAddress}}"></oj-input-text>
+      <oj-input-text id="mobileInput" label-hint="Mobile Number" value="{{mobileNumber}}"></oj-input-text>
+      <oj-input-text id="addressInput" label-hint="Address" value="{{address}}"></oj-input-text>
+      <oj-button on-oj-action="[[addCustomer]]">Add Customer</oj-button>
+    </div>
+  </div>
+
+  <hr style="margin-top: 20px; margin-bottom: 20px;">
+
+  <h3>Current Customers</h3>
+  <oj-list-view id="customer-listview" 
+                aria-label="list of customers" 
+                data="[[dataProvider]]" 
+                gridlines.item="visible"
+                selection-mode="single"
+                on-selection-changed="[[goToCustomerDetails]]">
+    <template slot="itemTemplate" data-oj-as="item">
+      <div class="oj-flex oj-flex-items-pad">
+        <div class="oj-flex-item oj-sm-10">
+          <strong><oj-bind-text value="[[item.data.name]]"></oj-bind-text></strong>
+          <div><oj-bind-text value="[[item.data.emailAddress]]"></oj-bind-text></div>
+        </div>
+        <div class="oj-flex-item oj-sm-2">
+          <oj-button on-oj-action="[[openEditDialog]]">Edit</oj-button>
+          <oj-button on-oj-action="[[openDeleteCustomerDialog]]" class="oj-sm-margin-start">Delete</oj-button>
+        </div>
+      </div>
+    </template>
+  </oj-list-view>
+</div>

@@ -1,0 +1,24 @@
+<div class="oj-hybrid-padding" style="max-width:420px;margin:40px auto;">
+  <h2>Sign In</h2>
+  <oj-form-layout>
+    <oj-input-text label-hint="User ID (email)" value="{{userId}}" autocomplete="username"></oj-input-text>
+    <oj-input-text label-hint="Password" value="{{password}}" type="password" autocomplete="current-password"></oj-input-text>
+    <oj-button on-oj-action="[[login]]" disabled="[[loading]]">Login</oj-button>
+  </oj-form-layout>
+
+  <div class="oj-sm-margin-top">
+    <oj-bind-if test="[[errorMsg()]]">
+      <div class="oj-message-inline oj-message-status-error">
+        <div class="oj-message-content">
+          <div class="oj-message-summary"><oj-bind-text value="[[errorMsg]]"></oj-bind-text></div>
+        </div>
+      </div>
+    </oj-bind-if>
+  </div>
+
+  <div class="oj-sm-margin-top oj-typography-body-sm oj-text-color-secondary">
+    Demo credentials:
+    <div>User ID: admin@example.com</div>
+    <div>Password: Secret@123</div>
+  </div>
+</div>

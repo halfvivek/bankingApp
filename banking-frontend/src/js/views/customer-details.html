@@ -1,0 +1,60 @@
+<div class="oj-hybrid-padding">
+  <oj-dialog id="deleteConfirmDialog" dialog-title="Confirm Deletion">
+    <div slot="body">
+      Are you sure you want to delete Account No: <oj-bind-text value="[[accountToDelete().accountNo]]"></oj-bind-text>?
+    </div>
+    <div slot="footer">
+      <oj-button on-oj-action="[[deleteAccount]]">Yes, Delete</oj-button>
+      <oj-button on-oj-action="[[function() { document.getElementById('deleteConfirmDialog').close(); }]]">Cancel</oj-button>
+    </div>
+  </oj-dialog>
+
+  <oj-dialog id="editAccountDialog" dialog-title="Edit Account">
+    <div slot="body">
+      <oj-form-layout>
+        <oj-input-text label-hint="Account Type" value="{{accountToEdit().accountType}}"></oj-input-text>
+        <oj-input-text label-hint="Account Balance" value="{{accountToEdit().accountBalance}}"></oj-input-text>
+      </oj-form-layout>
+    </div>
+    <div slot="footer">
+      <oj-button on-oj-action="[[updateAccount]]">Save</oj-button>
+      <oj-button on-oj-action="[[function() { document.getElementById('editAccountDialog').close(); }]]">Cancel</oj-button>
+    </div>
+  </oj-dialog>
+
+  <h3>Customer Details</h3>
+  <div>
+    <strong>Name:</strong> <oj-bind-text value="[[customerDetails().name]]"></oj-bind-text><br/>
+    <strong>Email:</strong> <oj-bind-text value="[[customerDetails().emailAddress]]"></oj-bind-text><br/>
+    <strong>Mobile:</strong> <oj-bind-text value="[[customerDetails().mobileNumber]]"></oj-bind-text><br/>
+    <strong>Address:</strong> <oj-bind-text value="[[customerDetails().address]]"></oj-bind-text>
+  </div>
+
+  <hr style="margin-top: 20px; margin-bottom: 20px;">
+
+  <h3>Add New Account</h3>
+  <oj-form-layout>
+    <oj-input-text label-hint="Initial Balance" value="{{newAccountBalance}}"></oj-input-text>
+    <oj-input-text label-hint="Account Type (e.g., Savings, Current)" value="{{newAccountType}}"></oj-input-text>
+    <oj-button on-oj-action="[[addAccount]]">Create Account</oj-button>
+  </oj-form-layout>
+  
+  <hr style="margin-top: 20px; margin-bottom: 20px;">
+
+  <h3>Bank Accounts</h3>
+  <oj-list-view id="accounts-listview" aria-label="list of accounts" data="[[accountsDataProvider]]" gridlines.item="visible">
+    <template slot="itemTemplate" data-oj-as="item">
+      <div class="oj-flex oj-flex-items-pad">
+        <div class="oj-flex-item oj-sm-10">
+          <strong>Account No: <oj-bind-text value="[[item.data.accountNo]]"></oj-bind-text></strong>
+          <div>Type: <oj-bind-text value="[[item.data.accountType]]"></oj-bind-text></div>
+          <div>Balance: $<oj-bind-text value="[[item.data.accountBalance]]"></oj-bind-text></div>
+        </div>
+        <div class="oj-flex-item oj-sm-2">
+          <oj-button on-oj-action="[[function(event){ openEditAccountDialog(event, $current) }]]">Edit</oj-button>
+          <oj-button on-oj-action="[[function(event){ openDeleteConfirmDialog(event, $current) }]]" class="oj-sm-margin-start">Delete</oj-button>
+        </div>
+      </div>
+    </template>
+  </oj-list-view>
+</div>
